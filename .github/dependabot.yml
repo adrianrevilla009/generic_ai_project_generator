@@ -1,0 +1,57 @@
+# Dependabot configuration — proactive dependency updates.
+#
+# This is distinct from the CI-time vulnerability scan (pip-audit / npm
+# audit, docs/ci-cd-strategy.md step 5): that blocks a PR on a known CVE.
+# Dependabot instead opens PRs to keep dependencies current *before* they
+# become a CVE, on a schedule. Both are needed — see
+# docs/supply-chain-security.md section 2.
+#
+# Update this file's `directory` entries as real services are scaffolded
+# under services/*; each Python service gets its own entry since each has
+# an independent pyproject.toml/lockfile per docs/monorepo-tooling.md.
+
+version: 2
+updates:
+  # Root-level Python tooling (if any shared dev-dependencies exist)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+
+  # Frontend (pnpm workspace)
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "frontend"]
+
+  # GitHub Actions themselves
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "ci"]
+
+  # Docker base images
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies", "docker"]
+
+  # --- Per-service entries, added as each service is scaffolded ---
+  # - package-ecosystem: "pip"
+  #   directory: "/services/identity-service"
+  #   schedule:
+  #     interval: "weekly"
+  #   labels: ["dependencies", "identity-service"]
+
+# Security updates (distinct from version updates above) are enabled
+# automatically by GitHub once Dependabot is on; no separate config needed.
+# Major-version bumps for a service's core framework (FastAPI, Pydantic,
+# Next.js) are never auto-merged — they require a human review per
+# CLAUDE.md section 6, same as any other dependency change that could be
+# breaking.

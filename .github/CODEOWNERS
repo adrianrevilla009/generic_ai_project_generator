@@ -1,0 +1,36 @@
+# CODEOWNERS
+#
+# Maps paths to the human owner(s) responsible for reviewing changes in that
+# area, mirroring the domain-to-agent mapping in CLAUDE.md section 5. An
+# agent can draft a PR; only a listed human owner can approve it, per the
+# human-in-the-loop workflow in CLAUDE.md section 6.
+#
+# Replace the placeholder @handles below with real GitHub usernames/teams
+# once the team is staffed. Until then, every path defaults to the
+# repo-wide fallback owner so review is never silently skipped.
+
+# Fallback: anything not matched below
+*                                       @repo-owner
+
+# Cross-cutting, high-blast-radius paths — always require the repo owner
+# regardless of any more specific rule matched above them.
+/CLAUDE.md                             @repo-owner
+/.claude/                              @repo-owner
+/docs/adr/                             @repo-owner
+/infra/terraform/                      @repo-owner
+/.github/workflows/                    @repo-owner
+
+# Domain services (once scaffolded) — mirrors CLAUDE.md section 5
+/services/identity-service/            @repo-owner
+/services/catalog-service/             @repo-owner
+/services/{{core-service}}/            @repo-owner
+/services/{{computation-service}}/     @repo-owner
+/services/{{media-service}}/           @repo-owner
+/services/analytics-service/           @repo-owner
+/services/{{ai-assistant-service}}/    @repo-owner
+/services/notification-service/        @repo-owner
+/services/bff-service/                 @repo-owner
+
+/frontend/                             @repo-owner
+/packages/shared-contracts/            @repo-owner
+/infra/k8s/                            @repo-owner
